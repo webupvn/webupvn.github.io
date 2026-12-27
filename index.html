@@ -127,10 +127,11 @@ button{font:inherit;cursor:pointer}
 .noi{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--den);box-shadow:0 -2px 14px rgba(0,0,0,.35)}
 .noi .nut{width:100%}
 .bao{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--nau);color:#fff;border:1px solid var(--vang2);border-radius:12px;padding:12px 18px;font-size:15px;z-index:10}
-dialog{margin:auto;border:1px solid var(--vang2);border-radius:20px;background:var(--den);padding:12px;max-width:calc(100% - 24px);max-height:none}
-dialog::backdrop{background:rgba(5,3,1,.82)}
-dialog video{display:block;height:min(78vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:12px;background:#000}
-dialog .nut{width:100%;margin-top:12px;min-height:48px}
+.loi-the{padding-bottom:clamp(36px,4vw,56px)}
+.phim{background:var(--den);color:#FFF6E0}
+.phim .khung{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.phim p{margin:14px 0 26px;max-width:32em;color:#E8D9B8}
+.phim video{display:block;width:min(340px,100%);height:auto;aspect-ratio:9/16;margin:0 auto;border:2px solid var(--vang2);border-radius:24px;background:#000}
 [hidden]{display:none!important}
 
 @media(max-width:1080px){
@@ -149,9 +150,10 @@ dialog .nut{width:100%;margin-top:12px;min-height:48px}
   .dau-anh{margin:18px 12px 0;justify-self:center}
   .dau{padding-bottom:62px}
   .vet{display:none}
-  .the,.lien .khung{grid-template-columns:minmax(0,1fr)}
+  .the,.phim .khung,.lien .khung{grid-template-columns:minmax(0,1fr)}
   .buoc{grid-template-columns:minmax(0,1fr);gap:32px;max-width:440px;margin-left:auto;margin-right:auto}
   .noi{display:block}
+  .phim .nut{display:none}
   body{padding-bottom:74px}
   .hd .nut{display:none}
   .hd .khung{height:64px}
@@ -173,7 +175,7 @@ dialog .nut{width:100%;margin-top:12px;min-height:48px}
 
 <header class="hd"><div class="khung">
   <a class="logo" href="#dau-trang"><img id="logo" alt="WebUp" hidden><span><b id="ten-web"></b><small id="dong-phu"></small></span></a>
-  <nav aria-label="Mục lục"><a href="#giai-phap">Giải pháp</a><a href="#quy-trinh">Cách hoạt động</a><a href="#mau">Mẫu website</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav aria-label="Mục lục"><a href="#giai-phap">Giải pháp</a><a href="#video-gioi-thieu">Video</a><a href="#quy-trinh">Cách hoạt động</a><a href="#mau">Mẫu website</a><a href="#lien-he">Liên hệ</a></nav>
   <a class="nut nut-vang" href="#lien-he" data-zalo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Nhắn Zalo</a>
 </div></header>
 
@@ -186,7 +188,7 @@ dialog .nut{width:100%;margin-top:12px;min-height:48px}
       <p>Có link riêng để gắn vào TikTok, Facebook. Khách bấm vào là biết bạn kinh doanh gì, xem sản phẩm rồi nhắn Zalo đặt hàng.</p>
       <div class="hang-nut">
         <a class="nut nut-vang" href="#lien-he" data-zalo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Nhắn Zalo tư vấn</a>
-        <a class="nut nut-vien" id="mo-video" href="video/webup.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Xem video giới thiệu</a>
+        <a class="nut nut-vien" id="mo-video" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Xem video giới thiệu</a>
       </div>
     </div>
     <div class="dau-anh"><img src="anh/thiet-bi.webp" width="1720" height="960" alt="Trang web hiển thị trên máy tính, máy tính bảng và điện thoại : MienTay Lodge, Tín Thuận Phát và Mê Bồ Mỹ Trà"></div>
@@ -194,6 +196,11 @@ dialog .nut{width:100%;margin-top:12px;min-height:48px}
 </section>
 
 <div class="loi-the"><div class="khung"><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></svg><div><b>Giao diện hiện đại</b><span>Đúng màu, logo của bạn</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM11 18.500h2"/></svg><div><b>Gọn trên điện thoại</b><span>Khách lướt xem dễ dàng</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><div><b>Có link để gắn</b><span>TikTok, Facebook, Zalo</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><div><b>Nối thẳng tới Zalo</b><span>Khách bấm là nhắn</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><div><b>Dễ cập nhật</b><span>Đổi hình, giá khi cần</span></div></li></ul></div></div>
+
+<section class="dai phim" id="video-gioi-thieu"><div class="khung">
+  <div><h2>Xem WebUp trong 26 giây</h2><p>Từ lúc khách thấy video của bạn trên TikTok, Facebook tới lúc nhắn Zalo đặt hàng.</p><a class="nut nut-vang" href="#lien-he" data-zalo>Nhắn Zalo tư vấn</a></div>
+  <video id="video" src="video/webup.mp4" poster="video/bia-phat.jpg" width="720" height="1280" preload="none" controls playsinline></video>
+</div></section>
 
 <section class="dai" id="giai-phap"><div class="khung">
   <h2 class="giua">Giải pháp website theo từng mô hình</h2>
@@ -248,7 +255,6 @@ dialog .nut{width:100%;margin-top:12px;min-height:48px}
 </div></section>
 
 <div class="noi"><a class="nut nut-vang" href="#lien-he" data-zalo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Nhắn Zalo tư vấn</a></div>
-<dialog id="hop-video" aria-label="Video giới thiệu WebUp"><video id="video" src="video/webup.mp4" poster="video/bia.jpg" preload="none" controls playsinline></video><button class="nut nut-vang" type="button" id="dong-video">Đóng video</button></dialog>
 <div class="bao" id="bao" role="status" hidden></div>
 
 <script src="lien-he.js"></script>
@@ -262,13 +268,7 @@ document.querySelectorAll('[data-nganh]').forEach(a=>a.addEventListener('click',
 const link='https://zalo.me/'+zalo;
 if(zalo)document.querySelectorAll('[data-zalo]').forEach(a=>{a.href=link;a.target='_blank';a.rel='noopener'});
 if(goi){$('so').hidden=false;$('so').href='tel:'+goi;$('so').textContent=L.dienThoai||L.zalo}
-const hop=$('hop-video'),vd=$('video');
-if(hop.showModal){
-  $('mo-video').onclick=e=>{e.preventDefault();hop.showModal();vd.currentTime=0;vd.play().catch(()=>{})};
-  $('dong-video').onclick=()=>hop.close();
-  hop.onclick=e=>{if(e.target===hop)hop.close()};
-  hop.onclose=()=>vd.pause();
-}
+$('mo-video').onclick=()=>{$('video').play().catch(()=>{})};
 let hen;
 const bao=t=>{$('bao').textContent=t;$('bao').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('bao').hidden=true,5000)};
 const chep=t=>{
